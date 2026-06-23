@@ -323,7 +323,7 @@ img {
    7. SECCIÓN CONTACTO Y FORMULARIO
    ========================================================================== */
 .contact-section {
-    padding: 100px 0;
+    padding: 100px 0 20px 0;
     background-color: var(--bg-light);
 }
 
@@ -471,5 +471,175 @@ img {
 
     .contact-form-container {
         padding: 25px;
+    }
+}
+
+/* ==========================================================================
+   10. SECCIÓN FARMASI (Efecto Collage Premium)
+   ========================================================================== */
+.farmasi-section {
+    /* Reducimos el espacio de arriba (padding-top) a solo 40px para que se pegue al contacto */
+    padding: 10px 0 60px 0; 
+    background: radial-gradient(circle at 85% 15%, rgba(197, 168, 128, 0.08) 0%, rgba(255,255,255,1) 70%);
+    overflow: hidden;
+}
+
+.farmasi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.farmasi-content h2 {
+    font-family: var(--font-titles);
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.farmasi-content h2 span {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--accent-color);
+}
+
+.farmasi-content p {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.farmasi-benefits {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 25px 0 40px 0;
+}
+
+.farmasi-benefit-item {
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.btn-farmasi {
+    display: inline-block;
+    text-decoration: none;
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    padding: 14px 35px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-farmasi:hover {
+    background-color: var(--primary-color);
+    color: var(--bg-white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(45, 74, 62, 0.25);
+}
+
+/* --- COMPOSICIÓN DE IMÁGENES ASIMÉTRICAS --- */
+.farmasi-visual-composition {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Mancha decorativa orgánica en el fondo */
+.blob-bg-decorator {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background-color: rgba(197, 168, 128, 0.15);
+    border-radius: 43% 57% 70% 30% / 45% 45% 55% 55%;
+    z-index: 1;
+    top: 10%;
+    left: 5%;
+    filter: blur(10px);
+}
+
+/* Envoltura de imágenes para aplicar cortes orgánicos suaves */
+.img-wrapper {
+    position: absolute;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    transition: transform 0.4s ease;
+    z-index: 2;
+}
+
+/* Imagen Principal (Grande) */
+.main-img {
+    width: 320px;
+    height: 420px;
+    top: 0;
+    left: 10%;
+    border-radius: 120px 20px 120px 20px; /* Formas asimétricas de spa */
+}
+
+/* Imagen Secundaria (Chica y superpuesta) */
+.secondary-img {
+    width: 220px;
+    height: 280px;
+    bottom: 0;
+    right: 5%;
+    border-radius: 20px 100px 20px 100px;
+    border: 8px solid var(--bg-white); /* Crea un marco que la separa elegantemente */
+    z-index: 3;
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* Efecto interactivo: la imagen se acerca sutilmente al pasar el cursor */
+.img-wrapper:hover img {
+    transform: scale(1.06);
+}
+
+.main-img:hover {
+    transform: translateY(-5px) rotate(-1deg);
+}
+
+.secondary-img:hover {
+    transform: translateY(-5px) rotate(1deg);
+}
+
+/* --- ADAPTACIÓN PARA MÓVILES --- */
+@media (max-width: 992px) {
+    .farmasi-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    .farmasi-visual-composition {
+        height: 420px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    .main-img {
+        width: 260px;
+        height: 340px;
+        left: 5%;
+    }
+    .secondary-img {
+        width: 180px;
+        height: 220px;
+        right: 0;
+    }
+    .blob-bg-decorator {
+        width: 280px;
+        height: 280px;
     }
 }
